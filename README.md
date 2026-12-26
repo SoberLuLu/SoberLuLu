@@ -64,7 +64,7 @@ watching:   "Every SpaceX Starship orbital flight test 🚀"
 ### `03` &nbsp; Orbital Telemetry
 
 <div align="center">
-  <img src="./assets/orbital-telemetry.svg" alt="Starbase Orbital Telemetry" width="100%" />
+  <img src="./assets/orbital-telemetry-hud.png" alt="Starbase Orbital Telemetry" width="100%" />
 </div>
 
 <br />
