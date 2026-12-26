@@ -844,7 +844,7 @@ def build_next_launch_svg(
     te: TextEngine,
     cadence_label: str = "6H",
 ) -> Tuple[str, str]:
-    """Build the 1200x220 Obsidian Stage Next Starship Launch Live Countdown SVG."""
+    """Build the compact 1200x170 Obsidian Stage Next Starship Launch Live Countdown SVG."""
     prefix, v1, u1, v2, u2, progress_ratio, countdown_plain = _compute_countdown(now_utc, tel.net_dt)
     theme = _status_theme(tel.status_abbrev)
 
@@ -852,8 +852,8 @@ def build_next_launch_svg(
     eyebrow_svg = te.render(
         "IFT-X  ·  NEXT STARSHIP LAUNCH",
         48,
-        37.5,
-        12.5,
+        31.5,
+        12.0,
         "medium",
         0.18,
         "left",
@@ -861,14 +861,14 @@ def build_next_launch_svg(
     )
 
     # Vehicle Badge Pill (right-aligned to x = 746)
-    veh_txt, veh_sz = _fit_single_line(te, tel.vehicle_badge, 150.0, 12.0, 12.0, "medium", 0.14)
+    veh_txt, veh_sz = _fit_single_line(te, tel.vehicle_badge, 150.0, 11.8, 11.5, "medium", 0.14)
     veh_w = te.measure_text(veh_txt, veh_sz, "medium", 0.14)
-    veh_pill_w = round(veh_w + 26.0, 1)
+    veh_pill_w = round(veh_w + 24.0, 1)
     veh_pill_x = round(746.0 - veh_pill_w, 1)
     veh_svg = te.render(
         veh_txt,
         veh_pill_x + veh_pill_w / 2.0,
-        37.5,
+        31.5,
         veh_sz,
         "medium",
         0.14,
@@ -876,54 +876,51 @@ def build_next_launch_svg(
         "#D4D4DC",
     )
 
-    # Hero Mission Title (auto-fit between 34px and 25px)
-    title_txt, title_sz = _fit_single_line(te, tel.mission_title, 718.0, 34.0, 25.0, "bold", -0.025)
-    title_svg = te.render(title_txt, 28, 82, title_sz, "bold", -0.025, "left", "url(#titaniumHero)")
+    # Hero Mission Title (auto-fit between 30px and 23px)
+    title_txt, title_sz = _fit_single_line(te, tel.mission_title, 718.0, 30.0, 23.0, "bold", -0.025)
+    title_svg = te.render(title_txt, 28, 69, title_sz, "bold", -0.025, "left", "url(#titaniumHero)")
 
-    # Mission Brief (up to 2 crisp lines, unified high-contrast color across wrapped lines)
-    brief_lines = _wrap_brief(te, tel.mission_brief, 718.0, 13.8, "regular", max_lines=2)
-    brief_svgs: List[str] = []
-    if len(brief_lines) == 1:
-        brief_svgs.append(te.render(brief_lines[0], 28, 117, 14.0, "regular", 0.0, "left", "#B0B0BC"))
-    else:
-        brief_svgs.append(te.render(brief_lines[0], 28, 109, 13.8, "regular", 0.0, "left", "#B0B0BC"))
-        brief_svgs.append(te.render(brief_lines[1], 28, 130, 13.8, "regular", 0.0, "left", "#B0B0BC"))
+    # Compact 1-line Mission Brief (zero vertical bloat)
+    brief_lines = _wrap_brief(te, tel.mission_brief, 718.0, 13.0, "regular", max_lines=1)
+    brief_svgs: List[str] = [
+        te.render(brief_lines[0], 28, 94, 13.0, "regular", 0.0, "left", "#A8A8B6")
+    ] if brief_lines else []
 
-    # Bottom Telemetry Metadata Strip (3 balanced columns, all labels >= 12px)
-    lbl_pad = te.render("LAUNCH PAD", 28, 168, 12.0, "medium", 0.14, "left", "#8E8E9A")
-    pad_txt, pad_sz = _fit_single_line(te, tel.pad_display, 294.0, 14.5, 12.5, "medium", 0.0)
-    val_pad = te.render(pad_txt, 28, 193, pad_sz, "medium", 0.0, "left", "#FAFAFA")
+    # Bottom Telemetry Metadata Strip (3 balanced columns)
+    lbl_pad = te.render("LAUNCH PAD", 28, 127, 11.5, "medium", 0.14, "left", "#8E8E9A")
+    pad_txt, pad_sz = _fit_single_line(te, tel.pad_display, 294.0, 13.8, 12.0, "medium", 0.0)
+    val_pad = te.render(pad_txt, 28, 149, pad_sz, "medium", 0.0, "left", "#FAFAFA")
 
-    lbl_win = te.render("NET WINDOW (UTC)", 356, 168, 12.0, "medium", 0.14, "left", "#8E8E9A")
-    win_txt, win_sz = _fit_single_line(te, tel.window_display, 232.0, 14.5, 12.5, "medium", 0.0)
-    val_win = te.render(win_txt, 356, 193, win_sz, "medium", 0.0, "left", "#BAE6FD")
+    lbl_win = te.render("NET WINDOW (UTC)", 356, 127, 11.5, "medium", 0.14, "left", "#8E8E9A")
+    win_txt, win_sz = _fit_single_line(te, tel.window_display, 232.0, 13.8, 12.0, "medium", 0.0)
+    val_win = te.render(win_txt, 356, 149, win_sz, "medium", 0.0, "left", "#BAE6FD")
 
-    lbl_orb = te.render("TARGET ORBIT", 624, 168, 12.0, "medium", 0.14, "left", "#8E8E9A")
-    orb_txt, orb_sz = _fit_single_line(te, tel.orbit_display, 122.0, 14.5, 12.5, "medium", 0.0)
-    val_orb = te.render(orb_txt, 624, 193, orb_sz, "medium", 0.0, "left", "#E4D8FF")
+    lbl_orb = te.render("TARGET ORBIT", 624, 127, 11.5, "medium", 0.14, "left", "#8E8E9A")
+    orb_txt, orb_sz = _fit_single_line(te, tel.orbit_display, 122.0, 13.8, 12.0, "medium", 0.0)
+    val_orb = te.render(orb_txt, 624, 149, orb_sz, "medium", 0.0, "left", "#E4D8FF")
 
-    # ---- Right Zone: Concentric Inset Countdown Telemetry Deck (x=768, y=12, w=420, h=196, rx=12) ----
-    deck_x, deck_y, deck_w, deck_h = 768, 12, 420, 196
-    inner_left, inner_right = 790, 1166
-    inner_center = (inner_left + inner_right) / 2.0  # 978.0
+    # ---- Right Zone: Concentric Inset Countdown Telemetry Deck (x=768, y=10, w=422, h=150, rx=14) ----
+    deck_x, deck_y, deck_w, deck_h = 768, 10, 422, 150
+    inner_left, inner_right = 790, 1168
+    inner_center = (inner_left + inner_right) / 2.0  # 979.0
 
-    cd_eyebrow = te.render("T-MINUS TELEMETRY", inner_left, 46, 12.0, "medium", 0.15, "left", "#9A9AA6")
+    cd_eyebrow = te.render("T-MINUS TELEMETRY", inner_left, 36, 11.8, "medium", 0.15, "left", "#9A9AA6")
 
-    # Dynamic Status Pill (right-aligned to inner_right = 1166)
+    # Dynamic Status Pill (right-aligned to inner_right = 1168)
     st_txt = theme["pill_text"]
-    st_w = te.measure_text(st_txt, 12.0, "bold", 0.13)
-    st_pill_w = round(st_w + 34.0, 1)  # left pad + live dot + gap + text + right pad
+    st_w = te.measure_text(st_txt, 11.6, "bold", 0.13)
+    st_pill_w = round(st_w + 32.0, 1)
     st_pill_x = round(inner_right - st_pill_w, 1)
-    st_dot_x = round(st_pill_x + 13.0, 1)
-    st_txt_x = round(st_pill_x + 23.0, 1)
-    st_svg = te.render(st_txt, st_txt_x, 46, 12.0, "bold", 0.13, "left", theme["text"])
+    st_dot_x = round(st_pill_x + 12.5, 1)
+    st_txt_x = round(st_pill_x + 22.0, 1)
+    st_svg = te.render(st_txt, st_txt_x, 36, 11.6, "bold", 0.13, "left", theme["text"])
 
-    # Monumental Composite Countdown Readout
+    # Monumental Composite Countdown Readout (compact 48px scale)
     countdown_svg = _render_composite_countdown(
         te=te,
         center_x=inner_center,
-        baseline_y=121.0,
-        max_width=364.0,
+        baseline_y=96.0,
+        max_width=320.0,
         prefix=prefix,
         v1=v1,
         u1=u1,
@@ -931,36 +928,35 @@ def build_next_launch_svg(
         u2=u2,
     )
 
-    # Launch Approach Horizon Bar (x = 790..1166, w = 376)
-    bar_x, bar_y, bar_w = inner_left, 150.0, float(inner_right - inner_left)
+    # Launch Approach Horizon Bar (x = 790..1168, w = 378)
+    bar_x, bar_y, bar_w = inner_left, 117.0, float(inner_right - inner_left)
     fill_w = round(bar_w * progress_ratio, 1)
     tip_x = round(bar_x + fill_w, 1)
 
-    # Subtle quarter tick marks along horizon rail
     tick_lines = []
     for frac in (0.0, 0.25, 0.5, 0.75, 1.0):
         tx = round(bar_x + bar_w * frac, 1)
         tick_lines.append(
-            f'<line x1="{tx}" y1="{bar_y + 6:.1f}" x2="{tx}" y2="{bar_y + 10:.1f}" '
+            f'<line x1="{tx}" y1="{bar_y + 5:.1f}" x2="{tx}" y2="{bar_y + 9:.1f}" '
             f'stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />'
         )
 
     # Footer inside Countdown Deck (source + UTC snapshot timestamp)
     sync_str = now_utc.strftime("%Y-%m-%d %H:%M UTC")
     cadence_suffix = f" · {cadence_label.strip().upper()}" if cadence_label and cadence_label.strip() else ""
-    src_svg = te.render(f"{tel.source_label}{cadence_suffix}", inner_left, 187, 12.0, "medium", 0.10, "left", "#8E8E9A")
-    sync_svg = te.render(sync_str, inner_right, 187, 12.0, "medium", 0.06, "right", "#9A9AA6")
+    src_svg = te.render(f"{tel.source_label}{cadence_suffix}", inner_left, 146, 11.6, "medium", 0.10, "left", "#8E8E9A")
+    sync_svg = te.render(sync_str, inner_right, 146, 11.6, "medium", 0.06, "right", "#9A9AA6")
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" shape-rendering="geometricPrecision" fill="none" role="img" aria-label="IFT-X Next Starship Launch Live Countdown: {xml_escape(tel.mission_title)} ({xml_escape(countdown_plain)})">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 170" width="1200" height="170" shape-rendering="geometricPrecision" fill="none" role="img" aria-label="IFT-X Next Starship Launch Live Countdown: {xml_escape(tel.mission_title)} ({xml_escape(countdown_plain)})">
   <title>IFT-X · Next Starship Launch Live Countdown — {xml_escape(tel.mission_title)}</title>
   <desc>Auto-updated from Launch Library 2 API. Status: {xml_escape(tel.status_abbrev)}. NET: {xml_escape(tel.window_display)}. Countdown: {xml_escape(countdown_plain)}.</desc>
   <defs>
     <!-- Obsidian Stage Card & Concentric Inset Surfaces -->
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="170" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0F1118" />
       <stop offset="100%" stop-color="#06070C" />
     </linearGradient>
-    <linearGradient id="rimCard" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+    <linearGradient id="rimCard" x1="0" y1="0" x2="0" y2="170" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20" />
       <stop offset="32%" stop-color="#FFFFFF" stop-opacity="0.08" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.05" />
@@ -980,12 +976,12 @@ def build_next_launch_svg(
     </radialGradient>
 
     <!-- Titanium Metallic Typography Gradients -->
-    <linearGradient id="titaniumHero" x1="0" y1="54" x2="0" y2="86" gradientUnits="userSpaceOnUse">
+    <linearGradient id="titaniumHero" x1="0" y1="44" x2="0" y2="73" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="60%" stop-color="#E4E4E7" />
       <stop offset="100%" stop-color="#A1A1AA" />
     </linearGradient>
-    <linearGradient id="countTitanium" x1="0" y1="74" x2="0" y2="124" gradientUnits="userSpaceOnUse">
+    <linearGradient id="countTitanium" x1="0" y1="54" x2="0" y2="99" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FFFFFF" />
       <stop offset="58%" stop-color="#E4E4E7" />
       <stop offset="100%" stop-color="#A1A1AA" />
@@ -1015,8 +1011,8 @@ def build_next_launch_svg(
       </feMerge>
     </filter>
 
-    <clipPath id="cardClip"><rect x="0.5" y="0.5" width="1199" height="219" rx="24" /></clipPath>
-    <clipPath id="deckClip"><rect x="{deck_x}" y="{deck_y}" width="{deck_w}" height="{deck_h}" rx="12" /></clipPath>
+    <clipPath id="cardClip"><rect x="0.5" y="0.5" width="1199" height="169" rx="24" /></clipPath>
+    <clipPath id="deckClip"><rect x="{deck_x}" y="{deck_y}" width="{deck_w}" height="{deck_h}" rx="14" /></clipPath>
     <clipPath id="barClip"><rect x="{bar_x}" y="{bar_y}" width="{fill_w}" height="3" rx="1.5" /></clipPath>
   </defs>
 
@@ -1054,42 +1050,42 @@ def build_next_launch_svg(
     }}
   ]]></style>
 
-  <!-- ==================== OUTER OBSIDIAN STAGE CARD (1200 x 220, rx=24) ==================== -->
+  <!-- ==================== OUTER OBSIDIAN STAGE CARD (1200 x 170, rx=24) ==================== -->
   <g clip-path="url(#cardClip)">
-    <rect width="1200" height="220" fill="url(#cardBg)" />
+    <rect width="1200" height="170" fill="url(#cardBg)" />
     <!-- Top Specular Titanium Edge Shimmer -->
     <line x1="48" y1="1.1" x2="540" y2="1.1" stroke="url(#topSpecLine)" stroke-width="1.2" />
 
     <!-- ==================== LEFT ZONE: MISSION IDENTITY & TELEMETRY ==================== -->
     <!-- Live Breathing Telemetry Beacon -->
-    <circle cx="34" cy="33" r="6.2" fill="#7DD3FC" class="beacon-ring" />
-    <circle cx="34" cy="33" r="3.2" fill="#7DD3FC" class="dot-live" filter="url(#softGlow)" />
+    <circle cx="34" cy="27" r="5.8" fill="#7DD3FC" class="beacon-ring" />
+    <circle cx="34" cy="27" r="3.0" fill="#7DD3FC" class="dot-live" filter="url(#softGlow)" />
     {eyebrow_svg}
 
     <!-- Vehicle Configuration Pill -->
-    <rect x="{veh_pill_x}" y="21" width="{veh_pill_w}" height="24" rx="12" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
+    <rect x="{veh_pill_x}" y="16" width="{veh_pill_w}" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.04" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" />
     {veh_svg}
 
     <!-- Primary Mission Headline -->
     {title_svg}
 
-    <!-- Mission Brief (1-2 crisp lines from Launch Library 2) -->
+    <!-- Compact 1-line Mission Brief -->
     {"".join(brief_svgs)}
 
     <!-- Hairline Separator -->
-    <line x1="28" y1="147" x2="746" y2="147" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+    <line x1="28" y1="108" x2="746" y2="108" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
 
     <!-- Structured Launch Telemetry Columns -->
     {lbl_pad}
     {val_pad}
-    <line x1="336" y1="158" x2="336" y2="196" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+    <line x1="336" y1="118" x2="336" y2="152" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
     {lbl_win}
     {val_win}
-    <line x1="604" y1="158" x2="604" y2="196" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
+    <line x1="604" y1="118" x2="604" y2="152" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1" />
     {lbl_orb}
     {val_orb}
 
-    <!-- ==================== RIGHT ZONE: CONCENTRIC INSET COUNTDOWN DECK (inset=12, rx=12) ==================== -->
+    <!-- ==================== RIGHT ZONE: CONCENTRIC INSET COUNTDOWN DECK (inset=10, rx=14) ==================== -->
     <g clip-path="url(#deckClip)">
       <rect x="{deck_x}" y="{deck_y}" width="{deck_w}" height="{deck_h}" fill="#05070C" />
       <rect x="{deck_x}" y="{deck_y}" width="{deck_w}" height="{deck_h}" fill="url(#deckGrid)" />
@@ -1097,8 +1093,8 @@ def build_next_launch_svg(
 
       <!-- Deck Header & Live Status Pill -->
       {cd_eyebrow}
-      <rect x="{st_pill_x}" y="29" width="{st_pill_w}" height="26" rx="13" fill="{theme['bg']}" fill-opacity="{theme['bg_op']}" stroke="{theme['accent']}" stroke-opacity="{theme['stroke_op']}" stroke-width="1" />
-      <circle cx="{st_dot_x}" cy="42" r="3.2" fill="{theme['accent']}" class="dot-live" filter="url(#softGlow)" />
+      <rect x="{st_pill_x}" y="20" width="{st_pill_w}" height="24" rx="12" fill="{theme['bg']}" fill-opacity="{theme['bg_op']}" stroke="{theme['accent']}" stroke-opacity="{theme['stroke_op']}" stroke-width="1" />
+      <circle cx="{st_dot_x}" cy="32" r="3.0" fill="{theme['accent']}" class="dot-live" filter="url(#softGlow)" />
       {st_svg}
 
       <!-- Monumental Live Countdown Readout -->
@@ -1112,19 +1108,19 @@ def build_next_launch_svg(
       <g clip-path="url(#barClip)">
         <rect x="{bar_x}" y="{bar_y}" width="68" height="3" fill="url(#pulseGrad)" class="rail-pulse" />
       </g>
-      <circle cx="{tip_x}" cy="{bar_y + 1.5:.1f}" r="3.6" fill="#FFFFFF" filter="url(#softGlow)" />
+      <circle cx="{tip_x}" cy="{bar_y + 1.5:.1f}" r="3.4" fill="#FFFFFF" filter="url(#softGlow)" />
       {"".join(tick_lines)}
 
       <!-- Live Source & UTC Sync Timestamp -->
       {src_svg}
       {sync_svg}
     </g>
-    <!-- Concentric Inset Deck Border (rx = 24 - 12 = 12) -->
-    <rect x="{deck_x + 0.5:.1f}" y="{deck_y + 0.5:.1f}" width="{deck_w - 1}" height="{deck_h - 1}" rx="12" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" fill="none" />
+    <!-- Concentric Inset Deck Border (rx = 24 - 10 = 14) -->
+    <rect x="{deck_x + 0.5:.1f}" y="{deck_y + 0.5:.1f}" width="{deck_w - 1}" height="{deck_h - 1}" rx="14" stroke="#FFFFFF" stroke-opacity="0.10" stroke-width="1" fill="none" />
   </g>
 
   <!-- Outer Obsidian Titanium Rim -->
-  <rect x="0.5" y="0.5" width="1199" height="219" rx="24" stroke="url(#rimCard)" stroke-width="1.1" fill="none" />
+  <rect x="0.5" y="0.5" width="1199" height="169" rx="24" stroke="url(#rimCard)" stroke-width="1.1" fill="none" />
 </svg>
 '''
     return svg, countdown_plain
