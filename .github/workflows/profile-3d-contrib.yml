@@ -1,0 +1,95 @@
+name: IFT-X 3D Contrib Landscape
+
+on:
+  schedule:
+    # Runs daily at 18:37 UTC (off-peak minute, staggered from countdown workflow)
+    - cron: "37 18 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-3d-contrib.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-3d-contrib
+  cancel-in-progress: false
+
+jobs:
+  build-obsidian-3d-contrib:
+    name: Generate Obsidian Starship 3D Contrib
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Write custom Obsidian Starship theme JSON
+        run: |
+          cat << 'EOF' > .obsidian-starship-3d.json
+          [
+            {
+              "type": "normal",
+              "fileName": "profile-obsidian-starship-animate.svg",
+              "backgroundColor": "#050508",
+              "foregroundColor": "#E4E4E7",
+              "strongColor": "#7DD3FC",
+              "weakColor": "#71717A",
+              "radarColor": "#C084FC",
+              "growingAnimation": true,
+              "contribColors": [
+                "#161925",
+                "#1E3A5F",
+                "#38BDF8",
+                "#7DD3FC",
+                "#C084FC"
+              ]
+            },
+            {
+              "type": "normal",
+              "fileName": "profile-obsidian-starship.svg",
+              "backgroundColor": "#050508",
+              "foregroundColor": "#E4E4E7",
+              "strongColor": "#7DD3FC",
+              "weakColor": "#71717A",
+              "radarColor": "#C084FC",
+              "growingAnimation": false,
+              "contribColors": [
+                "#161925",
+                "#1E3A5F",
+                "#38BDF8",
+                "#7DD3FC",
+                "#C084FC"
+              ]
+            }
+          ]
+          EOF
+
+      - name: Render 3D Isometric Contribution SVGs
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: SoberLuLu
+          SETTING_JSON: ".obsidian-starship-3d.json"
+
+      - name: Clean temporary theme config & commit if changed
+        run: |
+          rm -f .obsidian-starship-3d.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile-3d-contrib/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): update Obsidian Starship 3D contrib landscape [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              sleep 5
+            done
+            exit 1
+          else
+            echo "No changes to 3D contribution SVGs; skipping commit."
+          fi

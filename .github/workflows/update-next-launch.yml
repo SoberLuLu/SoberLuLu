@@ -1,0 +1,68 @@
+name: Update Next Starship Launch Countdown
+
+on:
+  schedule:
+    # Sync every 6 hours at minute :23 (off-peak vs :00 global cron rush;
+    # 4 calls/day stays safely inside Launch Library 2's 15 req/hr free keyless tier
+    # and keeps repository git history clean).
+    - cron: "23 */6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-next-launch.yml"
+      - "scripts/update_next_launch.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-next-starship-launch
+  cancel-in-progress: false
+
+jobs:
+  update-countdown-svg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install fontTools and crisp geometric Linux fonts
+        run: |
+          python -m pip install --quiet fonttools
+          sudo apt-get update -qq
+          for pkg in fonts-inter fonts-noto-core fonts-liberation2 fonts-dejavu-core; do
+            sudo apt-get install -y -qq "$pkg" || true
+          done
+
+      - name: Fetch Launch Library 2 API & regenerate countdown SVG
+        run: |
+          python scripts/update_next_launch.py \
+            --output assets/06-next-launch-countdown.svg \
+            --cadence "6H" \
+            --preserve-on-error
+
+      - name: Commit and push only if SVG changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain assets/06-next-launch-countdown.svg)" ]; then
+            git add assets/06-next-launch-countdown.svg
+            git commit -m "chore(telemetry): update next Starship launch countdown [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              sleep 5
+            done
+            exit 1
+          else
+            echo "No telemetry changes detected — skipping commit."
+          fi
