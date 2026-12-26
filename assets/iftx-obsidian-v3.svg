@@ -168,7 +168,7 @@
     <clipPath id="tlClip"><rect x="0.5" y="0.5" width="1199" height="73" rx="20" /></clipPath>
   </defs>
 
-  <style>
+  <style><![CDATA[
     /* ================= HERO MOTION ================= */
     @keyframes sheenSweep {
       0%, 16% { transform: translateX(-240px); opacity: 0; }
@@ -379,7 +379,7 @@
       .plume-13, .plume-3, .lbl-13, .lbl-3 { opacity: 0; }
       .lbl-0, .lock-ret { opacity: 1; }
     }
-  </style>
+  ]]></style>
 
   <!-- ==================== BAND 1: OBSIDIAN KEYNOTE HERO (h = 440) ==================== -->
   <g clip-path="url(#heroClip)">
