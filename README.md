@@ -42,7 +42,7 @@ watching:   "Every SpaceX Starship orbital flight test 🚀"
   <tr>
     <td><strong>PROPULSION</strong><br /><sub>AI 与应用栈</sub></td>
     <td>
-      <img src="https://img.shields.io/badge/LLM_Agents-0D1117?style=flat-square&logo=openai&logoColor=C4A5FF&labelColor=0D1117" alt="LLM Agents" />
+      <img src="https://img.shields.io/badge/LLM_Agents-0D1117?style=flat-square&logo=langchain&logoColor=C4A5FF&labelColor=0D1117" alt="LLM Agents" />
       <img src="https://img.shields.io/badge/PyTorch-0D1117?style=flat-square&logo=pytorch&logoColor=E6EDF3&labelColor=0D1117" alt="PyTorch" />
       <img src="https://img.shields.io/badge/FastAPI-0D1117?style=flat-square&logo=fastapi&logoColor=E6EDF3&labelColor=0D1117" alt="FastAPI" />
       <img src="https://img.shields.io/badge/Next.js-0D1117?style=flat-square&logo=nextdotjs&logoColor=E6EDF3&labelColor=0D1117" alt="Next.js" />
@@ -64,14 +64,13 @@ watching:   "Every SpaceX Starship orbital flight test 🚀"
 ### `03` &nbsp; Orbital Telemetry
 
 <div align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=SoberLuLu&show_icons=true&hide_title=false&title_color=E6EDF3&text_color=8B949E&icon_color=C4A5FF&bg_color=0D1117&border_color=21262D&border_radius=10&rank_icon=github" alt="SoberLuLu GitHub Telemetry" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=SoberLuLu&layout=compact&title_color=E6EDF3&text_color=8B949E&bg_color=0D1117&border_color=21262D&border_radius=10&langs_count=6" alt="Top Languages" />
+  <img src="./assets/orbital-telemetry.svg" alt="Starbase Orbital Telemetry" width="100%" />
 </div>
 
 <br />
 
 <div align="center">
   <img src="./assets/flight-timeline.svg" alt="Starship Flight Timeline" width="100%" />
-  <br />
+  <br /><br />
   <sub><code>AD ASTRA · PER ASPERA</code></sub>
 </div>
