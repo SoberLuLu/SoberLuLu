@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 72" width="1200" height="72" fill="none">
+  <defs>
+    <linearGradient id="lineTrack" x1="60" y1="0" x2="1140" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#30363D" stop-opacity="0.2" />
+      <stop offset="15%" stop-color="#30363D" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#58A6FF" stop-opacity="0.75" />
+      <stop offset="85%" stop-color="#30363D" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#30363D" stop-opacity="0.2" />
+    </linearGradient>
+    <linearGradient id="pulseBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E6F4FF" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#58A6FF" stop-opacity="0" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: 'SF Mono', 'JetBrains Mono', 'Cascadia Code', ui-monospace, Consolas, monospace;
+    }
+    @keyframes scan {
+      0% { transform: translateX(-160px); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateX(1160px); opacity: 0; }
+    }
+    .beam {
+      animation: scan 8s linear infinite;
+    }
+  </style>
+
+  <!-- Base Rail -->
+  <line x1="60" y1="28" x2="1140" y2="28" stroke="url(#lineTrack)" stroke-width="1.2" />
+
+  <!-- Subtle Scanning Telemetry Pulse -->
+  <rect x="0" y="26.8" width="140" height="2.4" rx="1.2" fill="url(#pulseBeam)" class="beam" />
+
+  <!-- Flight Milestones -->
+  <g>
+    <!-- 01 LIFTOFF -->
+    <circle cx="110" cy="28" r="3.5" fill="#8B949E" />
+    <text x="110" y="52" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="1.6" fill="#8B949E">LIFTOFF</text>
+
+    <!-- 02 MAX-Q -->
+    <circle cx="306" cy="28" r="3.5" fill="#8B949E" />
+    <text x="306" y="52" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="1.6" fill="#8B949E">MAX-Q</text>
+
+    <!-- 03 HOT STAGING -->
+    <circle cx="502" cy="28" r="4" fill="#79C0FF" filter="url(#glow)" />
+    <text x="502" y="52" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="1.6" fill="#C9D1D9">HOT STAGING</text>
+
+    <!-- 04 BOOSTER CATCH -->
+    <circle cx="698" cy="28" r="4.5" fill="#F0F6FC" filter="url(#glow)" />
+    <circle cx="698" cy="28" r="8.5" stroke="#79C0FF" stroke-opacity="0.45" stroke-width="1" />
+    <text x="698" y="52" text-anchor="middle" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.6" fill="#F0F6FC">BOOSTER CATCH</text>
+
+    <!-- 05 SECO -->
+    <circle cx="894" cy="28" r="3.5" fill="#79C0FF" />
+    <text x="894" y="52" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="1.6" fill="#8B949E">SECO</text>
+
+    <!-- 06 ORBIT -->
+    <circle cx="1090" cy="28" r="3.5" fill="#8B949E" />
+    <text x="1090" y="52" text-anchor="middle" class="mono" font-size="10.5" letter-spacing="1.6" fill="#8B949E">ORBIT · MARS</text>
+  </g>
+</svg>
