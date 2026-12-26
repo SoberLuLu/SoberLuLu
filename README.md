@@ -70,7 +70,7 @@ watching:   "Every SpaceX Starship orbital flight test 🚀"
 <br />
 
 <div align="center">
-  <img src="./assets/flight-timeline.svg" alt="Starship Flight Timeline" width="100%" />
+  <img src="./assets/flight-timeline-dark.svg" alt="Starship Flight Timeline" width="100%" />
   <br /><br />
   <sub><code>AD ASTRA · PER ASPERA</code></sub>
 </div>
